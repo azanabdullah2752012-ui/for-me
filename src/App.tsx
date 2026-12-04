@@ -13,7 +13,11 @@ const SanctuaryLayout: React.FC = () => {
   } = useData();
 
   const isLight = appTheme === 'light';
-  const hasPhotoBackdrop = Boolean(wallpaperSettings?.backgroundImage);
+  const rawBgImage = wallpaperSettings?.backgroundImage;
+  const resolvedBgImage = rawBgImage
+    ? (rawBgImage.startsWith('/') ? `${import.meta.env.BASE_URL}${rawBgImage.slice(1)}` : rawBgImage)
+    : undefined;
+  const hasPhotoBackdrop = Boolean(resolvedBgImage);
 
   return (
     <div 
@@ -34,9 +38,10 @@ const SanctuaryLayout: React.FC = () => {
       {hasPhotoBackdrop && (
         <div className="pointer-events-none fixed inset-0 z-0">
           <img
-            src={wallpaperSettings.backgroundImage}
+            src={resolvedBgImage}
             alt=""
             aria-hidden="true"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
             className="w-full h-full object-cover object-center select-none"
           />
           <div className={`absolute inset-0 ${
@@ -48,7 +53,7 @@ const SanctuaryLayout: React.FC = () => {
       )}
 
       {/* ── LIVING STARDUST & COSMIC RIBBON WALLPAPER BACKGROUND ── */}
-      <div className={hasPhotoBackdrop ? 'opacity-20 pointer-events-none transition-opacity duration-500' : 'transition-opacity duration-500'}>
+      <div className={hasPhotoBackdrop ? 'hidden' : 'block'}>
         <StardustCanvas />
         <Celestial3DCanvas />
       </div>

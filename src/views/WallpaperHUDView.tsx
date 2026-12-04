@@ -645,28 +645,24 @@ export const WallpaperHUDView: React.FC = () => {
           </div>
         </div>
 
-        {/* 4. Personalized Sanctuary Motto Glass Capsule */}
+        {/* 4. Unboxed Editorial Sanctuary Motto */}
         {wallpaperSettings.showGreeting !== false && (
-          <div className="mt-7 sm:mt-9 flex justify-center w-full px-3">
+          <div className="mt-5 sm:mt-6 flex justify-center w-full px-3">
             <button
               type="button"
               onClick={() => setIsProfileOpen(true)}
-              className={`group relative text-xs sm:text-sm font-sans tracking-wide px-6 sm:px-8 py-3 rounded-2xl sm:rounded-full backdrop-blur-3xl max-w-xl text-center leading-relaxed shadow-xl cursor-pointer transition-all hover:scale-[1.01] border ${
-                isLight 
-                  ? 'bg-white/95 text-zinc-900 border-zinc-300/90 shadow-md hover:bg-white hover:border-zinc-400' 
-                  : 'bg-[#0a0618]/90 text-zinc-200 border-white/[0.18] shadow-[0_16px_50px_rgba(0,0,0,0.7)] hover:border-violet-400/50 hover:shadow-[0_16px_60px_rgba(168,85,247,0.25)]'
+              className={`group text-xs sm:text-sm font-sans tracking-wide text-center leading-relaxed cursor-pointer transition-opacity opacity-75 hover:opacity-100 ${
+                isLight ? 'text-zinc-700' : 'text-zinc-300'
               }`}
               title="Click to personalize name & daily mantra"
             >
-              <div className="flex items-center justify-center gap-2 flex-wrap">
-                <span className={`font-bold tracking-normal ${isLight ? 'text-zinc-950' : 'text-white'}`}>
-                  {getDynamicGreeting()}, {profile.name}
-                </span>
-                <span className="opacity-30">•</span>
-                <span className={`italic font-medium ${isLight ? 'text-zinc-800' : 'text-zinc-200'}`}>
-                  &ldquo;{profile.motto || 'Discipline equals true freedom.'}&rdquo;
-                </span>
-              </div>
+              <span className={`font-medium ${isLight ? 'text-zinc-900' : 'text-white/90'}`}>
+                {getDynamicGreeting()}, {profile.name}
+              </span>
+              <span className="mx-2 opacity-35">·</span>
+              <span className="italic opacity-80">
+                &ldquo;{profile.motto || 'Discipline equals true freedom.'}&rdquo;
+              </span>
             </button>
           </div>
         )}
