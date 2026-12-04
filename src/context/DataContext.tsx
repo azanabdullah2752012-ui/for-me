@@ -170,7 +170,7 @@ interface DataContextType {
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
 const DEFAULT_WALLPAPER_SETTINGS: WallpaperSettings = {
-  palette: 'celestial-cyan',
+  palette: 'solar-gold',
   speed: 'balanced',
   amplitude: 'majestic',
   waveGeometry: 'dunes',
@@ -203,7 +203,7 @@ const DEFAULT_WALLPAPER_SETTINGS: WallpaperSettings = {
   showGreeting: true,
   clockHalo: 'subtle',
   ecoSleepMinutes: 7.5,
-  backgroundImage: '/wallpapers/obsidian-horizon.jpg',
+  backgroundImage: '/wallpapers/desert-observatory.jpg',
 };
 
 const DEFAULT_PROFILE: UserProfile = {
@@ -646,7 +646,23 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [wallpaperSettings, setWallpaperSettings] = useState<WallpaperSettings>(() => {
     try {
       const saved = localStorage.getItem('for_me_wallpaper_settings_v3') || localStorage.getItem('for_me_wallpaper_settings_v2');
-      return saved ? { ...DEFAULT_WALLPAPER_SETTINGS, ...JSON.parse(saved) } : DEFAULT_WALLPAPER_SETTINGS;
+      const rev = localStorage.getItem('for_me_wallpaper_rev');
+      const TARGET_REV = 'desert-observatory-v1';
+      if (saved && rev === TARGET_REV) {
+        return { ...DEFAULT_WALLPAPER_SETTINGS, ...JSON.parse(saved) };
+      }
+      localStorage.setItem('for_me_wallpaper_rev', TARGET_REV);
+      const merged = saved
+        ? {
+            ...DEFAULT_WALLPAPER_SETTINGS,
+            ...JSON.parse(saved),
+            palette: DEFAULT_WALLPAPER_SETTINGS.palette,
+            clockFontStyle: DEFAULT_WALLPAPER_SETTINGS.clockFontStyle,
+            backgroundImage: DEFAULT_WALLPAPER_SETTINGS.backgroundImage,
+          }
+        : DEFAULT_WALLPAPER_SETTINGS;
+      localStorage.setItem('for_me_wallpaper_settings_v3', JSON.stringify(merged));
+      return merged;
     } catch {
       return DEFAULT_WALLPAPER_SETTINGS;
     }
