@@ -29,7 +29,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { useData } from '../context/DataContext';
+import { useData, formatTimeRangeTo12h } from '../context/DataContext';
 import { WallpaperStudioModal } from '../components/common/WallpaperStudioModal';
 import { FocusAudioModal } from '../components/audio/FocusAudioModal';
 import { ProfileModal } from '../components/common/ProfileModal';
@@ -228,15 +228,15 @@ export const WallpaperHUDView: React.FC = () => {
 
   // Dynamic clock styles based on wallpaperSettings
   const clockFontClass = 
-    wallpaperSettings.clockFontStyle === 'serif' ? 'font-serif font-medium tracking-tight' :
-    wallpaperSettings.clockFontStyle === 'mono' ? 'font-mono font-medium tracking-tight' :
+    wallpaperSettings.clockFontStyle === 'serif' ? 'font-serif font-normal tracking-tight' :
+    wallpaperSettings.clockFontStyle === 'mono' ? 'font-mono font-normal tracking-tight' :
     wallpaperSettings.clockFontStyle === 'minimal' ? 'font-sans font-extralight tracking-wider' :
-    'font-display font-semibold tracking-tight';
+    'font-sans font-light tracking-tight';
 
   const clockSize = 
-    wallpaperSettings.clockSize === 'compact' ? 'text-6xl sm:text-7xl md:text-8xl lg:text-[100px]' :
-    wallpaperSettings.clockSize === 'heroic' ? 'text-7xl sm:text-8xl md:text-9xl lg:text-[140px] xl:text-[160px]' :
-    'text-7xl sm:text-8xl md:text-9xl lg:text-[120px] xl:text-[140px]';
+    wallpaperSettings.clockSize === 'compact' ? 'text-6xl sm:text-7xl md:text-8xl lg:text-[96px]' :
+    wallpaperSettings.clockSize === 'heroic' ? 'text-7xl sm:text-8xl md:text-9xl lg:text-[136px] xl:text-[152px]' :
+    'text-7xl sm:text-8xl md:text-9xl lg:text-[116px] xl:text-[132px]';
 
   const clockHaloClass = 
     wallpaperSettings.clockHalo === 'none' ? 'opacity-0' :
@@ -353,7 +353,7 @@ export const WallpaperHUDView: React.FC = () => {
             >
               <span className="font-medium" style={{ color: paletteTheme.accentLight }}>{activeRoutineBlock.title}</span>
               <span className="opacity-40">·</span>
-              <span className="opacity-75">{activeRoutineBlock.timeRange}</span>
+              <span className="opacity-80">{formatTimeRangeTo12h(activeRoutineBlock.timeRange)}</span>
               {activeRoutineMinutesLeft > 0 && (
                 <span className="opacity-50 text-[10px]">({activeRoutineMinutesLeft}m left)</span>
               )}
@@ -502,7 +502,10 @@ export const WallpaperHUDView: React.FC = () => {
       {/* 2. GRAND ASTROLABE CHRONOMETER & LIVING SANCTUARY DIAL   */}
       {/* ======================================================== */}
       <main aria-label={`Current time ${clockTime}`} className={`${clockPositionClass} text-center flex flex-col items-center justify-center relative z-20 py-4 select-none transition-all duration-300`}>
-        {/* Subtle Atmospheric Radial Glow */}
+        {/* Calibrated Radial Scrim + Subtle Atmospheric Glow (ensures WCAG AA contrast over bright mist) */}
+        {!isLight && (
+          <div className="absolute w-[480px] h-[340px] sm:w-[680px] sm:h-[440px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(5,7,14,0.52)_0%,rgba(5,7,14,0.22)_50%,transparent_75%)] pointer-events-none -z-10" />
+        )}
         <div className={`absolute w-[340px] h-[340px] sm:w-[500px] sm:h-[500px] rounded-full ${clockHaloClass} pointer-events-none -z-10`} />
 
         {/* Unboxed Horological Centerpiece */}
