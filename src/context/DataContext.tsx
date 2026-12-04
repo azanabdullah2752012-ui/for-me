@@ -192,7 +192,7 @@ const DEFAULT_WALLPAPER_SETTINGS: WallpaperSettings = {
   showCrossStars: false,
   showOrbitalTrack: false,
   showMeridian: false,
-  clockFontStyle: 'tabular',
+  clockFontStyle: 'serif',
   clockSize: 'standard',
   clockPosition: 'center',
   clockDivider: 'colon',
@@ -203,7 +203,7 @@ const DEFAULT_WALLPAPER_SETTINGS: WallpaperSettings = {
   showGreeting: true,
   clockHalo: 'subtle',
   ecoSleepMinutes: 7.5,
-  backgroundImage: '/wallpapers/desert-observatory.jpg',
+  backgroundImage: '/wallpapers/kyoto-rain.jpg',
 };
 
 const DEFAULT_PROFILE: UserProfile = {
@@ -647,7 +647,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const saved = localStorage.getItem('for_me_wallpaper_settings_v3') || localStorage.getItem('for_me_wallpaper_settings_v2');
       const rev = localStorage.getItem('for_me_wallpaper_rev');
-      const TARGET_REV = 'desert-observatory-v1';
+      const TARGET_REV = 'kyoto-rain-v1';
       if (saved && rev === TARGET_REV) {
         return { ...DEFAULT_WALLPAPER_SETTINGS, ...JSON.parse(saved) };
       }
