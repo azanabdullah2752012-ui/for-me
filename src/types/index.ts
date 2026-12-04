@@ -67,6 +67,9 @@ export interface WallpaperSettings {
   
   // Battery / Inactivity Power Saver
   ecoSleepMinutes?: number; // Inactivity threshold in minutes (0 for off, 7.5 by default)
+
+  // Photographic Backdrop (optional, overrides/layers over procedural cosmos)
+  backgroundImage?: string;
 }
 
 export type WallpaperTheme =

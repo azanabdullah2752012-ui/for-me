@@ -8,10 +8,12 @@ import { WallpaperHUDView } from './views/WallpaperHUDView';
 const SanctuaryLayout: React.FC = () => {
   const { 
     wallpaperTheme,
+    wallpaperSettings,
     appTheme
   } = useData();
 
   const isLight = appTheme === 'light';
+  const hasPhotoBackdrop = Boolean(wallpaperSettings?.backgroundImage);
 
   return (
     <div 
@@ -28,11 +30,28 @@ const SanctuaryLayout: React.FC = () => {
         Skip to main content
       </a>
 
-      {/* ── LIVING STARDUST & COSMIC RIBBON WALLPAPER BACKGROUND ── */}
-      <StardustCanvas />
+      {/* ── PHOTOGRAPHIC SANCTUARY BACKDROP (When active) ── */}
+      {hasPhotoBackdrop && (
+        <div className="pointer-events-none fixed inset-0 z-0">
+          <img
+            src={wallpaperSettings.backgroundImage}
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover object-center select-none"
+          />
+          <div className={`absolute inset-0 ${
+            isLight
+              ? 'bg-gradient-to-b from-white/55 via-white/30 to-white/65'
+              : 'bg-gradient-to-b from-black/45 via-black/15 to-black/60'
+          }`} />
+        </div>
+      )}
 
-      {/* ── INTERACTIVE 3D CELESTIAL ENGINE (THREE.JS SATURN / MOON / ECLIPSE) ── */}
-      <Celestial3DCanvas />
+      {/* ── LIVING STARDUST & COSMIC RIBBON WALLPAPER BACKGROUND ── */}
+      <div className={hasPhotoBackdrop ? 'opacity-20 pointer-events-none transition-opacity duration-500' : 'transition-opacity duration-500'}>
+        <StardustCanvas />
+        <Celestial3DCanvas />
+      </div>
 
       {/* ── GLOBAL PERSISTENT YOUTUBE AUDIO ENGINE & PREVIEW ── */}
       <GlobalYouTubePlayer />

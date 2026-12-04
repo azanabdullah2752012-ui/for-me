@@ -17,7 +17,6 @@ import {
   CalendarClock,
   Sliders,
   X,
-  Sunrise,
   Sun,
   User,
   Flame,
@@ -57,7 +56,6 @@ export const WallpaperHUDView: React.FC = () => {
     activeRoutineBlock,
     activeRoutineMinutesLeft,
     nextRoutineBlock,
-    nextRoutineMinutesUntil,
     studySeconds, 
     isStudyActive, 
     studySubject,
@@ -327,79 +325,58 @@ export const WallpaperHUDView: React.FC = () => {
       <header className={`relative flex items-center justify-between w-full min-h-12 shrink-0 z-20 gap-3 transition-opacity duration-700 ${
         (isHUDHidden || isEcoSleeping) ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}>
-        {/* Left: Brand Identity */}
-        <button 
-          type="button"
-          onClick={() => setIsHUDHidden(true)}
-          className="flex items-center gap-2.5 cursor-pointer group shrink-0 text-left"
-          title="Enter Zen Wallpaper Mode"
-        >
-          <div className={`w-8 h-8 rounded-full border flex items-center justify-center text-[11px] font-mono font-medium tracking-tight shadow-sm transition-all ${
-            isLight
-              ? 'border-zinc-300/80 bg-white/80 text-zinc-900 group-hover:bg-white group-hover:border-zinc-400'
-              : 'border-white/15 bg-white/[0.04] text-zinc-200 group-hover:bg-white/[0.1] group-hover:border-white/30'
-          }`}>
-            FM
-          </div>
-          <span className={`font-sans font-bold text-[11px] tracking-[0.22em] uppercase group-hover:opacity-85 transition-opacity ${
-            isLight ? 'text-zinc-900' : 'text-zinc-200'
-          }`}>
-            FOR ME
-          </span>
-        </button>
+        {/* Left: Whisper-Quiet Active Routine & Date */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setIsHUDHidden(true)}
+            className="flex items-center gap-2 group focus:outline-none cursor-pointer"
+            title="Enter Zen Wallpaper Mode"
+          >
+            <span className="w-2 h-2 rounded-full transition-transform group-hover:scale-125" style={{ backgroundColor: paletteTheme.accent, boxShadow: `0 0 10px ${paletteTheme.glowRgba}` }} />
+            <span className={`font-sans font-semibold text-[11px] tracking-[0.2em] uppercase transition-opacity group-hover:opacity-80 ${
+              isLight ? 'text-zinc-900' : 'text-zinc-200'
+            }`}>
+              FOR ME
+            </span>
+          </button>
 
-        {/* Center Pill: Current Date & Active Protocol — 100% Optically & Mathematically Centered */}
-        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center pointer-events-none">
-          <div className={`pointer-events-auto flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-2xl border text-[11px] font-sans font-medium shadow-sm transition-all ${
-            isLight
-              ? 'bg-white/85 border-zinc-200/90 text-zinc-700'
-              : 'bg-[#090b16]/75 border-white/[0.08] text-zinc-300'
-          }`}>
-            <Sparkles className="w-3 h-3" style={{ color: paletteTheme.accent }} />
-            <span>{currentDateStr}</span>
-            {activeRoutineBlock ? (
-              <>
-                <span className="opacity-25">•</span>
-                <button
-                  type="button"
-                  onClick={() => setIsRoutineOpen(true)}
-                  className="hover:underline flex items-center gap-1 font-mono text-[10px] cursor-pointer"
-                  style={{ color: paletteTheme.accent }}
-                  title="Open Daily Schedule & Routine Studio"
-                >
-                  <Sunrise className="w-3 h-3" style={{ color: paletteTheme.accent }} />
-                  <span>{activeRoutineBlock.title}</span>
-                  {activeRoutineMinutesLeft > 0 && (
-                    <span className="opacity-75 font-normal">({activeRoutineMinutesLeft}m left)</span>
-                  )}
-                </button>
-              </>
-            ) : nextRoutineBlock ? (
-              <>
-                <span className="opacity-25">•</span>
-                <button
-                  type="button"
-                  onClick={() => setIsRoutineOpen(true)}
-                  className="hover:underline flex items-center gap-1 font-mono text-[10px] text-zinc-400 hover:text-zinc-200 cursor-pointer"
-                  title="Open Daily Schedule & Routine Studio"
-                >
-                  <span>Next: {nextRoutineBlock.title}</span>
-                  {nextRoutineMinutesUntil > 0 && (
-                    <span className="opacity-75 font-normal">({Math.round(nextRoutineMinutesUntil / 60)}h {nextRoutineMinutesUntil % 60}m)</span>
-                  )}
-                </button>
-              </>
-            ) : null}
-          </div>
+          <span className="hidden sm:inline opacity-25 text-xs">·</span>
+
+          {activeRoutineBlock ? (
+            <button
+              type="button"
+              onClick={() => setIsRoutineOpen(true)}
+              className="hidden sm:flex items-center gap-1.5 text-[11px] font-sans tracking-wide cursor-pointer hover:opacity-80 transition-opacity"
+              style={{ color: isLight ? '#3f3f46' : '#d4d4d8' }}
+              title="Open Daily Schedule & Routine Studio"
+            >
+              <span className="font-medium" style={{ color: paletteTheme.accentLight }}>{activeRoutineBlock.title}</span>
+              <span className="opacity-40">·</span>
+              <span className="opacity-75">{activeRoutineBlock.timeRange}</span>
+              {activeRoutineMinutesLeft > 0 && (
+                <span className="opacity-50 text-[10px]">({activeRoutineMinutesLeft}m left)</span>
+              )}
+            </button>
+          ) : (
+            <span className={`hidden sm:inline text-[11px] font-sans opacity-70 ${isLight ? 'text-zinc-700' : 'text-zinc-300'}`}>
+              {currentDateStr}
+            </span>
+          )}
         </div>
 
-        {/* Right Toolbar: Minimal Apple-Style Floating Capsule */}
+        {/* Center: Subtle Date / Next Routine when active */}
+        <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center pointer-events-none">
+          <span className={`text-[11px] font-sans tracking-wider opacity-65 ${isLight ? 'text-zinc-700' : 'text-zinc-300'}`}>
+            {activeRoutineBlock ? currentDateStr : nextRoutineBlock ? `Next: ${nextRoutineBlock.title}` : currentDateStr}
+          </span>
+        </div>
+
+        {/* Right Toolbar: Whisper-Quiet Hairline Icons (Unboxed) */}
         <nav 
           aria-label="Wallpaper Quick Controls"
-          className={`flex items-center gap-0.5 p-1 rounded-full backdrop-blur-2xl border transition-all ${
-            isLight
-              ? 'bg-white/90 border-zinc-200/90 text-zinc-700 shadow-[0_8px_24px_rgba(0,0,0,0.06)]'
-              : 'bg-[#090b16]/75 border-white/[0.12] text-zinc-300 shadow-[0_12px_32px_rgba(0,0,0,0.6)]'
+          className={`flex items-center gap-1 px-1 transition-all ${
+            isLight ? 'text-zinc-700' : 'text-zinc-300'
           }`}
         >
           {/* 1. Wallpaper Studio */}
@@ -525,121 +502,66 @@ export const WallpaperHUDView: React.FC = () => {
       {/* 2. GRAND ASTROLABE CHRONOMETER & LIVING SANCTUARY DIAL   */}
       {/* ======================================================== */}
       <main aria-label={`Current time ${clockTime}`} className={`${clockPositionClass} text-center flex flex-col items-center justify-center relative z-20 py-4 select-none transition-all duration-300`}>
-        {/* Luminous Atmospheric Radial Glow */}
-        <div className={`absolute w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] lg:w-[780px] lg:h-[780px] rounded-full ${clockHaloClass} pointer-events-none -z-10`} />
+        {/* Subtle Atmospheric Radial Glow */}
+        <div className={`absolute w-[340px] h-[340px] sm:w-[500px] sm:h-[500px] rounded-full ${clockHaloClass} pointer-events-none -z-10`} />
 
-        {/* Masterpiece Living Astrolabe Chronometer */}
+        {/* Unboxed Horological Centerpiece */}
         <div className="relative flex flex-col items-center group">
 
-          {/* 1. Astrolabe Celestial Orbital Dial (Background Instrument Rings) */}
+          {/* 1. Razor-Thin Horizon Rule & Subtle Orbital Hairline */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">
-            {/* Outer Astrolabe Calibrated Track with 12 Astronomical Hour Nodes */}
-            <div className={`relative w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] md:w-[720px] md:h-[720px] lg:w-[860px] lg:h-[860px] rounded-full border border-dashed transition-all ${
-              isLight ? 'border-zinc-300/80' : 'border-white/[0.12]'
+            <div className={`w-[72vw] max-w-[920px] h-px bg-gradient-to-r from-transparent ${
+              isLight ? 'via-zinc-400/30' : 'via-white/20'
+            } to-transparent`} />
+            <div className={`absolute w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] md:w-[520px] md:h-[520px] rounded-full border transition-all ${
+              isLight ? 'border-zinc-300/35' : 'border-white/[0.08]'
             }`}>
-              {/* 12 Cardinal and Astronomical Hour Nodes */}
-              {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
-                <div
-                  key={deg}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none w-full h-full"
-                  style={{ transform: `rotate(${deg}deg)` }}
-                >
-                  <div
-                    className={`absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 transition-all ${
-                      deg % 90 === 0
-                        ? 'w-2.5 h-2.5 bg-violet-400 shadow-[0_0_14px_rgba(168,85,247,0.9)]'
-                        : 'w-1.5 h-1.5 bg-white/40'
-                    }`}
-                    style={deg === 0 ? { backgroundColor: paletteTheme.accent, boxShadow: `0 0 16px ${paletteTheme.glowRgba}` } : undefined}
-                  />
-                </div>
-              ))}
-
-              {/* Sweeping Laser Orbit Comet (Rotates with seconds or Pomodoro countdown) */}
+              {/* Single Subtle Orbital Marker */}
               <div 
                 className="absolute inset-0 transition-transform duration-1000 ease-linear pointer-events-none"
                 style={{ transform: `rotate(${orbitalRotation}deg)` }}
               >
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
-                  <div className={`w-3.5 h-3.5 rounded-full animate-ping opacity-75 ${
-                    isPomodoroRunning
-                      ? pomodoroPhase === 'break' ? 'bg-cyan-400' : 'bg-violet-400'
-                      : wallpaperSettings.clockColor === 'gold' ? 'bg-amber-400' :
-                        wallpaperSettings.clockColor === 'cyan' ? 'bg-cyan-400' :
-                        wallpaperSettings.clockColor === 'rose' ? 'bg-rose-400' :
-                        'bg-violet-400'
-                  }`} />
-                  <div className={`absolute w-3 h-3 rounded-full shadow-lg ${
-                    isPomodoroRunning
-                      ? pomodoroPhase === 'break' ? 'bg-cyan-300 shadow-[0_0_20px_rgba(34,211,238,1)]' : 'bg-violet-300 shadow-[0_0_20px_rgba(168,85,247,1)]'
-                      : wallpaperSettings.clockColor === 'gold' ? 'bg-amber-300 shadow-[0_0_20px_rgba(251,191,36,1)]' :
-                        wallpaperSettings.clockColor === 'cyan' ? 'bg-cyan-300 shadow-[0_0_20px_rgba(34,211,238,1)]' :
-                        wallpaperSettings.clockColor === 'rose' ? 'bg-rose-300 shadow-[0_0_20px_rgba(244,63,94,1)]' :
-                        'bg-violet-300 shadow-[0_0_20px_rgba(168,85,247,1)]'
-                  }`} />
-                </div>
+                <div
+                  className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full"
+                  style={{
+                    backgroundColor: isPomodoroRunning && pomodoroPhase === 'break' ? '#22d3ee' : paletteTheme.accentLight,
+                    boxShadow: `0 0 12px ${paletteTheme.glowRgba}`,
+                  }}
+                />
               </div>
-
-              {/* Concentric Inner Ring */}
-              <div className={`absolute inset-8 sm:inset-12 md:inset-16 rounded-full border transition-all ${
-                isLight ? 'border-zinc-200/50' : 'border-white/[0.04]'
-              }`} />
             </div>
           </div>
 
-          {/* 2. Upper Astronomical Telemetry Eyebrow (Focus Countdown or Ephemeris) */}
+          {/* 2. Unboxed Upper Telemetry Eyebrow */}
           {isPomodoroRunning ? (
             <button
               type="button"
               onClick={togglePomodoroDisplayMode}
-              className={`flex items-center gap-2 sm:gap-2.5 mb-2 sm:mb-3 px-4 py-1.5 rounded-full border backdrop-blur-2xl text-[10px] sm:text-[11px] font-mono tracking-widest uppercase transition-all shadow-md cursor-pointer group ${
-                pomodoroPhase === 'break'
-                  ? isLight ? 'bg-cyan-50/90 border-cyan-200 text-cyan-900 shadow-sm' : 'bg-cyan-950/60 border-cyan-500/40 text-cyan-300 shadow-[0_4px_24px_rgba(6,182,212,0.3)]'
-                  : isLight ? 'bg-violet-50/90 border-violet-200 text-violet-900 shadow-sm' : 'bg-[#090b16]/85 border-violet-500/40 text-violet-300 shadow-[0_4px_24px_rgba(139,92,246,0.35)]'
+              className={`flex items-center gap-2 mb-2 text-[10px] sm:text-[11px] font-sans tracking-[0.22em] uppercase transition-opacity hover:opacity-100 cursor-pointer ${
+                pomodoroPhase === 'break' ? 'text-cyan-300' : 'text-zinc-200'
               }`}
               title="Click to toggle countdown digits vs wall clock digits"
             >
-              <span className="flex items-center gap-1.5 font-bold">
-                <span className="relative flex h-2 w-2">
-                  <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${pomodoroPhase === 'break' ? 'bg-cyan-400' : 'bg-violet-400'}`} />
-                  <span className={`relative inline-flex rounded-full h-2 w-2 ${pomodoroPhase === 'break' ? 'bg-cyan-500' : 'bg-violet-500'}`} />
-                </span>
-                {pomodoroPhase === 'break' ? 'RECOVERY BREAK' : 'FOCUS SPRINT'}
-              </span>
-              <span className="opacity-25">•</span>
-              <span className="tabular-nums font-bold">
-                {pomoMinutesStr}:{pomoSecondsStr} REMAINING
-              </span>
-              <span className="opacity-25 hidden sm:inline">•</span>
-              <span className="hidden sm:inline opacity-80 uppercase">{studySubject}</span>
-              <span className="opacity-25 hidden md:inline">•</span>
-              <span className="hidden md:inline text-[9px] opacity-60 group-hover:text-amber-400 transition-colors">
-                {showCountdownOnDigits ? 'SHOW CLOCK' : 'SHOW COUNTDOWN'}
-              </span>
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: pomodoroPhase === 'break' ? '#22d3ee' : paletteTheme.accentLight }} />
+              <span className="font-semibold">{pomodoroPhase === 'break' ? 'RECOVERY BREAK' : 'FOCUS SPRINT'}</span>
+              <span className="opacity-35">·</span>
+              <span className="tabular-nums font-medium">{pomoMinutesStr}:{pomoSecondsStr}</span>
+              <span className="hidden sm:inline opacity-35">·</span>
+              <span className="hidden sm:inline opacity-75">{studySubject}</span>
             </button>
           ) : (
-            <div className={`flex items-center gap-2.5 sm:gap-3 mb-2 sm:mb-3 px-4 py-1 rounded-full border backdrop-blur-2xl text-[10px] sm:text-[11px] font-mono tracking-widest uppercase transition-all shadow-md ${
-              isLight
-                ? 'bg-white/80 border-zinc-200 text-zinc-700'
-                : 'bg-[#090b16]/75 border-white/[0.12] text-zinc-300 shadow-[0_4px_24px_rgba(0,0,0,0.5)]'
+            <div className={`flex items-center gap-2.5 mb-2 text-[10px] sm:text-[11px] font-sans font-medium tracking-[0.26em] uppercase transition-all ${
+              isLight ? 'text-zinc-600' : 'text-zinc-300/85'
             }`}>
-              <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                EPHEMERIS
-              </span>
-              <span className="opacity-25">•</span>
               <span className="tabular-nums">DAY {dayOfYear}</span>
-              <span className="opacity-25">•</span>
-              <span className="tabular-nums text-violet-400 font-semibold">{solarPct}% SOLAR</span>
-              <span className="opacity-25 hidden sm:inline">•</span>
-              <span className="hidden sm:inline opacity-70">AZAN ZENITH</span>
+              <span className="opacity-35">·</span>
+              <span className="tabular-nums" style={{ color: isLight ? paletteTheme.accentDark : paletteTheme.accentLight }}>
+                {solarPct}% SOLAR
+              </span>
             </div>
           )}
 
-          {/* 3. Hero Monumental Numerals & Complication Pod */}
+          {/* 3. Unboxed Horological Numerals & Compact Stacked Seconds/AM */}
           <div 
             onClick={isPomodoroRunning ? togglePomodoroDisplayMode : undefined}
             className={`inline-flex items-center justify-center max-w-[95vw] px-2 select-none leading-none flex-nowrap transition-all ${
@@ -647,174 +569,78 @@ export const WallpaperHUDView: React.FC = () => {
             } ${clockFontClass} ${clockColorClass}`}
             title={isPomodoroRunning ? "Click to toggle countdown / real time digits" : undefined}
           >
-            
-            {/* Hours or Countdown Minutes */}
+            {/* Hours */}
             <span
               className={`${clockSize} tracking-tight tabular-nums transition-all select-none ${
                 isLight 
-                  ? 'text-zinc-900 drop-shadow-[0_2px_8px_rgba(0,0,0,0.08)]' 
-                  : 'text-white/95 drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]'
+                  ? 'text-zinc-900 drop-shadow-[0_2px_10px_rgba(0,0,0,0.08)]' 
+                  : 'text-white/95 drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]'
               }`}
-              style={isLight ? undefined : { textShadow: `0 0 32px ${paletteTheme.glowRgba}` }}
             >
               {displayHours}
             </span>
 
-            {/* Celestial Flare Divider with Gentle Rhythmic Pulse */}
+            {/* Subtle Divider */}
             <span
-              className={`inline-flex items-center justify-center px-2 sm:px-3 text-3xl sm:text-5xl md:text-6xl select-none transition-colors opacity-75 animate-pulse ${
-                isPomodoroRunning 
-                  ? pomodoroPhase === 'break' ? 'text-cyan-400' : 'text-violet-400'
-                  : wallpaperSettings.clockColor === 'gold' ? 'text-amber-400' :
-                    wallpaperSettings.clockColor === 'cyan' ? 'text-cyan-400' :
-                    wallpaperSettings.clockColor === 'rose' ? 'text-rose-400' :
-                    isLight ? 'text-zinc-400' : 'text-violet-300'
+              className={`inline-flex items-center justify-center px-1.5 sm:px-2.5 text-3xl sm:text-5xl md:text-6xl select-none transition-opacity opacity-70 animate-pulse ${
+                isLight ? 'text-zinc-500' : 'text-white/80'
               }`}
             >
               {wallpaperSettings.clockDivider === 'dot' ? '·' : wallpaperSettings.clockDivider === 'space' ? ' ' : ':'}
             </span>
 
-            {/* Minutes or Countdown Seconds */}
+            {/* Minutes */}
             <span
               className={`${clockSize} tracking-tight tabular-nums transition-all select-none ${
                 isLight 
-                  ? 'text-zinc-900 drop-shadow-[0_2px_8px_rgba(0,0,0,0.08)]' 
-                  : 'text-white/95 drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]'
+                  ? 'text-zinc-900 drop-shadow-[0_2px_10px_rgba(0,0,0,0.08)]' 
+                  : 'text-white/95 drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]'
               }`}
-              style={isLight ? undefined : { textShadow: `0 0 32px ${paletteTheme.glowRgba}` }}
             >
               {displayMinutes}
             </span>
 
-            {/* Luxury Chronometer Seconds & Focus Complication Pod */}
-            <div className="flex flex-col items-center justify-center ml-2.5 sm:ml-4 md:ml-5 gap-1.5 self-center">
+            {/* Unboxed Stacked Seconds / AM-PM or Compact Focus Controls */}
+            <div className="flex flex-col items-start justify-center ml-2.5 sm:ml-4 gap-0.5 self-center">
               {isPomodoroRunning ? (
-                /* Focus Mode Complication Pod */
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    togglePomodoro();
-                  }}
-                  className={`relative flex flex-col items-center justify-center w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl border backdrop-blur-3xl transition-all shadow-lg cursor-pointer group/pod ${
-                    isLight 
-                      ? 'bg-white/90 border-violet-200 text-zinc-900 shadow-sm hover:border-violet-400' 
-                      : 'bg-[#090b16]/80 border-violet-500/25 text-white shadow-[0_8px_24px_rgba(0,0,0,0.6)] hover:border-violet-400/50'
-                  }`}
-                  title={pomodoroPhase === 'paused' ? 'Resume focus' : 'Pause focus (Tap to toggle)'}
-                >
-                  {/* Radial Sweep Chrono Track */}
-                  <svg className="absolute inset-1 w-[calc(100%-8px)] h-[calc(100%-8px)] -rotate-90 pointer-events-none" viewBox="0 0 36 36">
-                    <circle cx="18" cy="18" r="15" stroke="currentColor" strokeWidth="2" className="opacity-15" fill="none" />
-                    <circle
-                      cx="18"
-                      cy="18"
-                      r="15"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      className={`transition-all duration-300 ${
-                        pomodoroPhase === 'break'
-                          ? 'text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.8)]'
-                          : 'text-violet-400 drop-shadow-[0_0_6px_rgba(168,85,247,0.8)]'
-                      }`}
-                      strokeDasharray="94.25"
-                      strokeDashoffset={94.25 * (1 - pomoRatio)}
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                  </svg>
-                  <span className="font-mono text-[11px] sm:text-xs md:text-sm font-bold tabular-nums tracking-wider leading-none z-10 drop-shadow-sm">
+                <div className="flex flex-col items-start gap-1">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      togglePomodoro();
+                    }}
+                    className={`text-sm sm:text-base md:text-lg font-sans font-medium tabular-nums tracking-wider leading-none cursor-pointer hover:opacity-80 ${
+                      isLight ? 'text-zinc-900' : 'text-white/90'
+                    }`}
+                    title={pomodoroPhase === 'paused' ? 'Resume focus' : 'Pause focus'}
+                  >
                     {showCountdownOnDigits ? `${hoursStr}:${minutesStr}` : `${pomoMinutesStr}:${pomoSecondsStr}`}
-                  </span>
-                  <span className={`text-[6px] sm:text-[7px] font-mono tracking-widest uppercase mt-0.5 z-10 font-medium ${
-                    pomodoroPhase === 'paused' ? 'text-amber-400' : pomodoroPhase === 'break' ? 'text-cyan-400' : 'text-violet-400'
-                  }`}>
-                    {pomodoroPhase === 'paused' ? 'PAUSED' : showCountdownOnDigits ? 'CLOCK' : pomodoroPhase === 'break' ? 'BREAK' : 'FOCUS'}
-                  </span>
-                </button>
+                  </button>
+                  <div className="flex items-center gap-1.5 text-[9px] font-sans tracking-[0.16em] uppercase opacity-75">
+                    <button type="button" onClick={(e) => { e.stopPropagation(); skipPomodoroPhase(); }} className="hover:underline cursor-pointer">SKIP</button>
+                    <span>·</span>
+                    <button type="button" onClick={(e) => { e.stopPropagation(); resetPomodoro(); }} className="hover:underline cursor-pointer">RESET</button>
+                  </div>
+                </div>
               ) : (
-                /* Standard Chronometer Seconds Pod */
-                wallpaperSettings.showSeconds && (
-                  <div className={`relative flex flex-col items-center justify-center w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl border backdrop-blur-2xl transition-all shadow-md ${
-                    isLight 
-                      ? 'bg-white/90 border-zinc-200 text-zinc-900 shadow-sm' 
-                      : 'bg-[#090b16]/75 border-white/10 text-white shadow-[0_8px_24px_rgba(0,0,0,0.6)]'
-                  }`}>
-                    {/* Radial Sweep Chrono Track */}
-                    <svg className="absolute inset-1 w-[calc(100%-8px)] h-[calc(100%-8px)] -rotate-90 pointer-events-none" viewBox="0 0 36 36">
-                      <circle cx="18" cy="18" r="15" stroke="currentColor" strokeWidth="2" className="opacity-15" fill="none" />
-                      <circle
-                        cx="18"
-                        cy="18"
-                        r="15"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        className={`transition-all duration-300 ${
-                          wallpaperSettings.clockColor === 'gold' ? 'text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.8)]' :
-                          wallpaperSettings.clockColor === 'cyan' ? 'text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.8)]' :
-                          wallpaperSettings.clockColor === 'rose' ? 'text-rose-400 drop-shadow-[0_0_6px_rgba(244,63,94,0.8)]' :
-                          'text-violet-400 drop-shadow-[0_0_6px_rgba(168,85,247,0.8)]'
-                        }`}
-                        strokeDasharray="94.25"
-                        strokeDashoffset={94.25 * (1 - secondsRatio)}
-                        strokeLinecap="round"
-                        fill="none"
-                      />
-                    </svg>
-                    <span className="font-mono text-xs sm:text-sm md:text-base font-bold tabular-nums tracking-wider leading-none z-10 drop-shadow-sm">
+                <>
+                  {wallpaperSettings.showSeconds && (
+                    <span className={`text-lg sm:text-2xl md:text-3xl font-sans font-normal tabular-nums tracking-tight leading-none ${
+                      isLight ? 'text-zinc-700' : 'text-white/85'
+                    }`}>
                       {secondsStr}
                     </span>
-                    <span className="text-[6px] sm:text-[7px] font-mono tracking-widest uppercase opacity-60 mt-0.5 z-10 font-semibold">
-                      SEC
+                  )}
+                  {clockAmPm && (
+                    <span className={`text-xs sm:text-sm md:text-base font-sans font-medium tracking-[0.2em] uppercase leading-none mt-1 ${
+                      isLight ? 'text-zinc-500' : 'text-white/65'
+                    }`}>
+                      {clockAmPm}
                     </span>
-                  </div>
-                )
+                  )}
+                </>
               )}
-
-              {/* AM / PM Badge (Single, elegant, cleanly placed under seconds pod) */}
-              {isPomodoroRunning ? (
-                <div className="flex items-center gap-1 z-10">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      skipPomodoroPhase();
-                    }}
-                    className={`text-[8px] font-mono px-1.5 py-0.5 rounded-md border backdrop-blur-xl transition-all cursor-pointer ${
-                      isLight ? 'bg-zinc-100 hover:bg-zinc-200 border-zinc-200 text-zinc-700' : 'bg-white/10 hover:bg-white/20 border-white/15 text-zinc-300'
-                    }`}
-                    title="Skip to next phase"
-                  >
-                    SKIP
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      resetPomodoro();
-                    }}
-                    className={`text-[8px] font-mono px-1.5 py-0.5 rounded-md border backdrop-blur-xl transition-all cursor-pointer ${
-                      isLight ? 'bg-zinc-100 hover:bg-zinc-200 border-zinc-200 text-zinc-700' : 'bg-white/10 hover:bg-white/20 border-white/15 text-zinc-300'
-                    }`}
-                    title="Reset Pomodoro"
-                  >
-                    RESET
-                  </button>
-                </div>
-              ) : clockAmPm ? (
-                <span 
-                  className={`text-[9px] sm:text-[10px] font-mono font-semibold tracking-widest uppercase px-2 py-0.5 rounded-md border backdrop-blur-xl transition-all ${
-                    isLight
-                      ? 'bg-zinc-100/90 border-zinc-200 text-zinc-700 shadow-xs'
-                      : 'bg-white/[0.06] border-white/10 text-zinc-300 shadow-sm'
-                  }`}
-                  style={{
-                    borderColor: paletteTheme.borderRgba,
-                  }}
-                >
-                  {clockAmPm}
-                </span>
-              ) : null}
             </div>
           </div>
         </div>
@@ -1910,46 +1736,41 @@ export const WallpaperHUDView: React.FC = () => {
       )}
 
       {/* ======================================================== */}
-      {/* 4. SLEEK FLOATING BOTTOM SANCTUARY DOCK                  */}
+      {/* 4. SLEEK SMOKED-GLASS FLOATING SANCTUARY DOCK            */}
       {/* ======================================================== */}
       {!isHUDHidden && !isEcoSleeping && (
-        <footer className="relative shrink-0 flex items-center justify-center w-full z-20 pb-2">
+        <footer className="relative shrink-0 flex items-center justify-center w-full z-20 pb-3 sm:pb-5">
           <nav 
             aria-label="Sanctuary Focus Dock"
-            className={`flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-full backdrop-blur-2xl border shadow-2xl transition-all ${
+            className={`flex flex-wrap items-center justify-center gap-1 sm:gap-2 px-3 py-2 rounded-2xl backdrop-blur-2xl border-t shadow-2xl transition-all ${
               isLight 
-                ? 'bg-white/85 border-zinc-200/90 text-zinc-800 shadow-[0_15px_40px_rgba(0,0,0,0.1)]' 
-                : 'bg-[#090b16]/80 border-white/[0.12] text-zinc-200 shadow-[0_20px_50px_rgba(0,0,0,0.8)]'
+                ? 'bg-white/80 border-zinc-300/80 text-zinc-800 shadow-[0_16px_40px_rgba(0,0,0,0.12)]' 
+                : 'bg-[#090b12]/70 border-white/20 text-zinc-200 shadow-[0_24px_60px_rgba(0,0,0,0.85)]'
             }`}
           >
-            {/* 1. Focus Timer Pill */}
-            <div className={`flex items-center rounded-full border transition-all ${
-              isPomodoroRunning
-                ? pomodoroPhase === 'break' 
-                  ? 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300'
-                  : 'bg-violet-600/25 border-violet-500/40 text-violet-300'
-                : isStudyActive 
-                  ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' 
-                  : isLight ? 'bg-zinc-100/90 border-zinc-200 text-zinc-800' : 'bg-white/[0.04] border-white/[0.08] text-zinc-300'
-            }`}>
+            {/* 1. Tactile Circular Focus Timer Ring */}
+            <div className="flex items-center gap-2 pr-2 sm:pr-3 border-r border-white/10">
               <button
                 type="button"
                 onClick={isPomodoroRunning ? togglePomodoro : isStudyActive ? toggleStudyTimer : () => startPomodoro()}
-                className="pl-3 pr-1.5 py-1.5 flex items-center gap-1.5 cursor-pointer hover:opacity-80 transition-opacity"
+                className="relative w-10 h-10 rounded-full flex items-center justify-center cursor-pointer group hover:opacity-90 transition-opacity"
                 title={isPomodoroRunning ? (pomodoroPhase === 'paused' ? 'Resume Pomodoro' : 'Pause Pomodoro') : isStudyActive ? 'Pause focus timer' : 'Start Pomodoro Focus'}
               >
-                {isPomodoroRunning ? (
-                  pomodoroPhase === 'paused' ? (
-                    <Play className="w-3.5 h-3.5 text-amber-400 fill-current" />
-                  ) : (
-                    <Pause className="w-3.5 h-3.5 text-violet-400 animate-pulse" />
-                  )
-                ) : isStudyActive ? (
-                  <Pause className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-                ) : (
-                  <Play className="w-3.5 h-3.5 text-zinc-400 fill-current" />
-                )}
-                <span className="font-mono text-xs font-semibold tabular-nums">
+                <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="15.5" stroke="currentColor" strokeWidth="2" className="opacity-15" fill="none" />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15.5"
+                    stroke={isPomodoroRunning && pomodoroPhase === 'break' ? '#22d3ee' : paletteTheme.accentLight}
+                    strokeWidth="2.5"
+                    strokeDasharray="97.39"
+                    strokeDashoffset={97.39 * (1 - (isPomodoroRunning ? pomoRatio : 0.72))}
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                </svg>
+                <span className="font-mono text-[10px] font-semibold tabular-nums">
                   {isPomodoroRunning ? `${pomoMinutesStr}:${pomoSecondsStr}` : formatStopwatch(studySeconds)}
                 </span>
               </button>
@@ -1959,64 +1780,96 @@ export const WallpaperHUDView: React.FC = () => {
                   setTimerSubTab(isPomodoroRunning ? 'pomodoro' : 'stopwatch');
                   setActiveDockPanel(prev => prev === 'timer' ? 'none' : 'timer');
                 }}
-                className={`pr-3 pl-1.5 py-1.5 text-[11px] font-sans border-l transition-colors cursor-pointer ${
-                  isLight ? 'border-zinc-200 hover:text-black' : 'border-white/10 hover:text-white'
-                }`}
+                className="text-left cursor-pointer hover:opacity-80 transition-opacity"
                 title="Expand Deep Study Console"
               >
-                <span>{isPomodoroRunning ? (pomodoroPhase === 'break' ? 'Break' : 'Sprint') : studyTopic}</span>
+                <span className="block text-[11px] font-medium leading-tight">
+                  {isPomodoroRunning ? (pomodoroPhase === 'break' ? 'Break' : 'Focus') : 'Focus'}
+                </span>
+                <span className="block text-[9px] opacity-55 leading-tight truncate max-w-[64px]">
+                  {studyTopic}
+                </span>
               </button>
             </div>
 
-            {/* 2. Unified Daily Flow (Tasks & Habits) */}
+            {/* 2. Tasks Pill */}
             <button
               type="button"
               onClick={() => setActiveDockPanel(prev => prev === 'tasks' ? 'none' : 'tasks')}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-sans transition-all cursor-pointer ${
-                activeDockPanel === 'tasks' || activeDockPanel === 'habits'
-                  ? 'bg-violet-600 text-white border-violet-400'
-                  : isLight ? 'bg-zinc-100/90 hover:bg-zinc-200 border-zinc-200 text-zinc-800' : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08] text-zinc-300 hover:text-white'
+              className={`flex flex-col items-center justify-center px-3 py-1 rounded-xl transition-all cursor-pointer ${
+                activeDockPanel === 'tasks'
+                  ? 'bg-white/10 text-white'
+                  : 'hover:bg-white/[0.05]'
               }`}
-              title="Daily Flow (Tasks & Habits)"
+              title="Tasks for the Day"
             >
-              <CheckSquare className="w-3.5 h-3.5 text-violet-400" />
-              <span>Flow</span>
-              <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-md ${
-                isLight ? 'bg-zinc-200/90 text-zinc-800' : 'bg-white/10 text-violet-200'
-              }`}>
-                {tasksDoneCount + habitsKeptCount}/{tasks.length + habits.length}
-              </span>
+              <div className="flex items-center gap-1.5">
+                <CheckSquare className="w-3.5 h-3.5 opacity-80" style={{ color: paletteTheme.accentLight }} />
+                <span className="text-[11px] font-semibold tabular-nums">
+                  {tasksDoneCount}/{tasks.length}
+                </span>
+              </div>
+              <span className="text-[9px] opacity-60 tracking-wide">Tasks</span>
             </button>
 
-            {/* 5. Audio Sanctuary Pill */}
+            {/* 3. Habits Pill */}
+            <button
+              type="button"
+              onClick={() => setActiveDockPanel(prev => prev === 'habits' ? 'none' : 'habits')}
+              className={`flex flex-col items-center justify-center px-3 py-1 rounded-xl transition-all cursor-pointer ${
+                activeDockPanel === 'habits'
+                  ? 'bg-white/10 text-white'
+                  : 'hover:bg-white/[0.05]'
+              }`}
+              title="Daily Rhythm Pulse & Habits"
+            >
+              <div className="flex items-center gap-1.5">
+                <Flame className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-[11px] font-semibold tabular-nums">
+                  {habitsKeptCount}/{habits.length}
+                </span>
+              </div>
+              <span className="text-[9px] opacity-60 tracking-wide">Habits</span>
+            </button>
+
+            {/* 4. Routine 12h Mini Track */}
+            <button
+              type="button"
+              onClick={() => setIsRoutineOpen(true)}
+              className="hidden sm:flex flex-col items-start justify-center px-3 py-1 rounded-xl hover:bg-white/[0.05] transition-all cursor-pointer border-l border-white/10"
+              title="Open Daily Routine Studio"
+            >
+              <div className="flex items-center justify-between w-full gap-3 mb-1">
+                <span className="text-[10px] font-medium opacity-85">Routine</span>
+                <span className="text-[9px] opacity-50">12h</span>
+              </div>
+              <div className="relative w-16 h-1 rounded-full bg-white/15 overflow-hidden">
+                <div
+                  className="h-full rounded-full"
+                  style={{ width: `${solarPct}%`, backgroundColor: paletteTheme.accentLight }}
+                />
+              </div>
+            </button>
+
+            {/* 5. Audio Sanctuary Equalizer */}
             <div 
               onClick={() => setIsAudioModalOpen(true)}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs cursor-pointer group transition-all ${
-                (isAudioPlaying || isYouTubePlaying)
-                  ? audioSource === 'youtube'
-                    ? 'bg-red-600/30 border-red-500/40 text-red-200'
-                    : 'bg-violet-600/30 border-violet-500/40 text-violet-200'
-                  : isLight ? 'bg-zinc-100/90 hover:bg-zinc-200 border-zinc-200 text-zinc-800' : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08] text-zinc-300 hover:text-white'
-              }`}
+              className="flex items-center gap-2.5 pl-2.5 sm:pl-3 border-l border-white/10 cursor-pointer group"
               title="Open Audio Sanctuary"
             >
-              {audioSource === 'youtube' && isYouTubePlaying ? (
-                <YouTubeIcon className="w-3.5 h-3.5 text-red-500 animate-pulse" />
-              ) : (
-                <Headphones className={`w-3.5 h-3.5 ${(isAudioPlaying || isYouTubePlaying) ? 'text-violet-300 animate-pulse' : 'text-zinc-400'}`} />
-              )}
-              <span className="max-w-[80px] sm:max-w-[120px] truncate text-[11px] font-medium">
-                {audioSource === 'youtube'
-                  ? (activeYouTubeItem ? activeYouTubeItem.title : 'YouTube')
-                  : activePreset.title}
-              </span>
-
-              <SoundVisualizer 
-                isPlaying={audioSource === 'youtube' ? isYouTubePlaying : isAudioPlaying} 
-                color={audioSource === 'youtube' ? '#ef4444' : isLight ? '#7c3aed' : activePreset.accentColor} 
-                className="w-8 h-2.5" 
-                barCount={4} 
-              />
+              <div className="flex flex-col items-start">
+                <span className="max-w-[78px] sm:max-w-[105px] truncate text-[10px] font-medium opacity-85 group-hover:opacity-100">
+                  {audioSource === 'youtube'
+                    ? (activeYouTubeItem ? activeYouTubeItem.title : 'YouTube')
+                    : activePreset.title}
+                </span>
+                <SoundVisualizer 
+                  isPlaying={audioSource === 'youtube' ? isYouTubePlaying : isAudioPlaying} 
+                  color={audioSource === 'youtube' ? '#ef4444' : paletteTheme.accentLight} 
+                  className="w-12 h-3 mt-0.5" 
+                  barCount={6} 
+                />
+              </div>
 
               <button
                 type="button"
@@ -2029,7 +1882,7 @@ export const WallpaperHUDView: React.FC = () => {
                     else playSoundscape(activeSoundscapeId);
                   }
                 }}
-                className="w-5 h-5 rounded-md flex items-center justify-center bg-white/10 hover:bg-white/20 transition-colors"
+                className="w-6 h-6 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
                 title={(audioSource === 'youtube' ? isYouTubePlaying : isAudioPlaying) ? 'Pause audio' : 'Play audio'}
               >
                 {(audioSource === 'youtube' ? isYouTubePlaying : isAudioPlaying) ? (

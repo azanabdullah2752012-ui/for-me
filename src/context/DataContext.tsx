@@ -170,7 +170,7 @@ interface DataContextType {
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
 const DEFAULT_WALLPAPER_SETTINGS: WallpaperSettings = {
-  palette: 'cosmic-royal',
+  palette: 'celestial-cyan',
   speed: 'balanced',
   amplitude: 'majestic',
   waveGeometry: 'dunes',
@@ -196,13 +196,14 @@ const DEFAULT_WALLPAPER_SETTINGS: WallpaperSettings = {
   clockSize: 'standard',
   clockPosition: 'center',
   clockDivider: 'colon',
-  clockColor: 'palette',
+  clockColor: 'white',
   clockFormat: '12h',
   showSeconds: true,
   showDate: true,
   showGreeting: true,
-  clockHalo: 'pulsar',
+  clockHalo: 'subtle',
   ecoSleepMinutes: 7.5,
+  backgroundImage: '/wallpapers/obsidian-horizon.jpg',
 };
 
 const DEFAULT_PROFILE: UserProfile = {
