@@ -34,11 +34,11 @@ export const HUDNotificationBanner: React.FC<HUDNotificationBannerProps> = ({ on
       className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg px-4 pointer-events-auto transition-all duration-300 animate-in fade-in slide-in-from-top-4"
     >
       <div
-        className="relative overflow-hidden rounded-2xl border backdrop-blur-xl shadow-2xl p-4 transition-all"
+        className="relative overflow-hidden rounded-2xl border-t border border-white/10 backdrop-blur-2xl shadow-2xl p-4 transition-all"
         style={{
-          borderColor: theme.borderRgba,
-          backgroundColor: 'rgba(10, 11, 15, 0.88)',
-          boxShadow: `0 12px 36px -4px rgba(0, 0, 0, 0.7), 0 0 20px -2px ${theme.glowRgba}`,
+          borderTopColor: 'rgba(255, 255, 255, 0.22)',
+          backgroundColor: 'rgba(9, 11, 18, 0.84)',
+          boxShadow: `0 20px 50px -8px rgba(0, 0, 0, 0.8), 0 0 24px -4px ${theme.glowRgba}`,
         }}
       >
         {/* Ambient Top Glow Line */}
@@ -83,8 +83,8 @@ export const HUDNotificationBanner: React.FC<HUDNotificationBannerProps> = ({ on
               >
                 {isWrapUp ? 'Wrap-Up Nudge' : 'Circadian Pulse'}
               </span>
-              <span className="text-[11px] text-zinc-400 font-mono">
-                {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              <span className="text-[11px] text-zinc-400 font-sans tabular-nums">
+                {new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true })}
               </span>
             </div>
 

@@ -36,6 +36,74 @@ interface MasterThemePreset {
   settings: Partial<WallpaperSettings>;
 }
 
+interface SanctuaryScene {
+  id: string;
+  name: string;
+  subtitle: string;
+  image: string;
+  accent: string;
+  settings: Partial<WallpaperSettings>;
+}
+
+const SANCTUARY_SCENES: SanctuaryScene[] = [
+  {
+    id: 'deep-forest',
+    name: 'Bioluminescent Forest',
+    subtitle: 'Redwood mist · Emerald',
+    image: '/wallpapers/deep-forest.jpg',
+    accent: '#34d399',
+    settings: {
+      backgroundImage: '/wallpapers/deep-forest.jpg',
+      palette: 'emerald-aurora',
+      clockFontStyle: 'minimal',
+      clockColor: 'white',
+      clockHalo: 'subtle',
+    },
+  },
+  {
+    id: 'kyoto-rain',
+    name: 'Kyoto Rain & Cedar',
+    subtitle: 'Lantern courtyard · Serif',
+    image: '/wallpapers/kyoto-rain.jpg',
+    accent: '#f59e0b',
+    settings: {
+      backgroundImage: '/wallpapers/kyoto-rain.jpg',
+      palette: 'solar-gold',
+      clockFontStyle: 'serif',
+      clockColor: 'white',
+      clockHalo: 'subtle',
+    },
+  },
+  {
+    id: 'desert-observatory',
+    name: 'Desert Observatory',
+    subtitle: 'Dusk dunes · Solar Gold',
+    image: '/wallpapers/desert-observatory.jpg',
+    accent: '#fbbf24',
+    settings: {
+      backgroundImage: '/wallpapers/desert-observatory.jpg',
+      palette: 'solar-gold',
+      clockFontStyle: 'tabular',
+      clockColor: 'white',
+      clockHalo: 'subtle',
+    },
+  },
+  {
+    id: 'obsidian-horizon',
+    name: 'Obsidian Horizon',
+    subtitle: 'Basalt cliffs · Glacial',
+    image: '/wallpapers/obsidian-horizon.jpg',
+    accent: '#38bdf8',
+    settings: {
+      backgroundImage: '/wallpapers/obsidian-horizon.jpg',
+      palette: 'celestial-cyan',
+      clockFontStyle: 'tabular',
+      clockColor: 'white',
+      clockHalo: 'subtle',
+    },
+  },
+];
+
 const MASTER_PRESETS: MasterThemePreset[] = [
   {
     id: 'deep-space-obsidian',
@@ -345,10 +413,10 @@ export const WallpaperStudioModal: React.FC<WallpaperStudioModalProps> = ({ isOp
         role="dialog"
         aria-modal="true"
         aria-label="Wallpaper Studio Inspector"
-        className={`absolute top-8 sm:top-10 bottom-3 sm:bottom-6 right-2 sm:right-6 w-[calc(100%-1rem)] sm:w-[440px] rounded-3xl border shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-3xl flex flex-col z-10 pointer-events-auto transition-all animate-fadeIn overflow-hidden ${
+        className={`absolute top-8 sm:top-10 bottom-3 sm:bottom-6 right-2 sm:right-6 w-[calc(100%-1rem)] sm:w-[440px] rounded-3xl border border-t shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-3xl flex flex-col z-10 pointer-events-auto transition-all animate-fadeIn overflow-hidden ${
           isLight
             ? 'bg-white/95 border-zinc-200/90 text-zinc-900'
-            : 'bg-[#090b16]/95 border-white/[0.12] text-white'
+            : 'bg-[#090b12]/90 border-white/[0.10] border-t-white/20 text-white'
         }`}
       >
         {/* Header */}
@@ -447,27 +515,88 @@ export const WallpaperStudioModal: React.FC<WallpaperStudioModalProps> = ({ isOp
           {/* TAB 1: 1-TAP CURATED REALMS                               */}
           {/* ═════════════════════════════════════════════════════════ */}
           {activeTab === 'realms' && (
-            <div className="space-y-4 animate-fadeIn">
-              <div className="flex items-center justify-between">
+            <div className="space-y-5 animate-fadeIn">
+              {/* Photographic Sanctuary Scenes */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className={`text-[11px] font-display uppercase tracking-wider font-semibold ${
+                    isLight ? 'text-zinc-700' : 'text-zinc-300'
+                  }`}>
+                    Photographic Sanctuary Scenes
+                  </span>
+                  <span className={`text-[10px] font-sans ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                    Editorial Backdrops
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  {SANCTUARY_SCENES.map((scene) => {
+                    const isSceneActive = wallpaperSettings.backgroundImage === scene.image;
+                    const thumbSrc = scene.image.startsWith('/')
+                      ? `${import.meta.env.BASE_URL}${scene.image.slice(1)}`
+                      : scene.image;
+                    return (
+                      <button
+                        key={scene.id}
+                        type="button"
+                        onClick={() => updateWallpaperSettings(scene.settings)}
+                        className={`relative group rounded-2xl overflow-hidden border text-left transition-all cursor-pointer aspect-[16/10] ${
+                          isSceneActive
+                            ? 'border-white/70 ring-1 ring-white/40 shadow-xl'
+                            : isLight
+                              ? 'border-zinc-200 hover:border-zinc-400'
+                              : 'border-white/10 hover:border-white/30'
+                        }`}
+                      >
+                        <img
+                          src={thumbSrc}
+                          alt={scene.name}
+                          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                        {isSceneActive && (
+                          <div
+                            className="absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center shadow-md"
+                            style={{ backgroundColor: scene.accent }}
+                          >
+                            <Check className="w-3 h-3 text-black stroke-[3]" />
+                          </div>
+                        )}
+                        <div className="absolute bottom-2 left-2.5 right-2.5">
+                          <div className="text-[11px] font-semibold text-white leading-tight truncate">
+                            {scene.name}
+                          </div>
+                          <div className="text-[9px] text-zinc-300/85 truncate">
+                            {scene.subtitle}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-1">
                 <span className={`text-[11px] font-display uppercase tracking-wider font-semibold ${
                   isLight ? 'text-zinc-700' : 'text-zinc-300'
                 }`}>
-                  Curated Aesthetic Realms
+                  Procedural 3D Realms
                 </span>
-                <span className={`text-[10px] font-mono ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>
-                  Instant Harmony
+                <span className={`text-[10px] font-sans ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                  Live Cosmos
                 </span>
               </div>
 
               <div className="grid grid-cols-1 gap-2">
                 {MASTER_PRESETS.map((preset) => {
-                  const isCurrent = wallpaperSettings.palette === preset.settings.palette &&
+                  const isCurrent = !wallpaperSettings.backgroundImage &&
+                                    wallpaperSettings.palette === preset.settings.palette &&
                                     wallpaperSettings.celestialBody === preset.settings.celestialBody;
                   return (
                     <button
                       key={preset.id}
                       type="button"
-                      onClick={() => updateWallpaperSettings(preset.settings)}
+                      onClick={() => updateWallpaperSettings({ ...preset.settings, backgroundImage: undefined })}
                       className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between group ${
                         isCurrent
                           ? isLight

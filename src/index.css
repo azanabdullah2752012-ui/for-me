@@ -87,47 +87,46 @@ input, textarea {
 
 /* Cosmic Neumorphic Glass Architecture (Dark Mode Default) */
 .cosmic-card {
-  background: linear-gradient(180deg, rgba(24, 20, 52, 0.70) 0%, rgba(14, 12, 34, 0.55) 100%);
+  background: linear-gradient(180deg, rgba(12, 14, 22, 0.82) 0%, rgba(7, 9, 15, 0.74) 100%);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top: 1px solid rgba(255, 255, 255, 0.20);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 
-    0 20px 48px -12px rgba(0, 0, 0, 0.65),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 0 24px 0 rgba(168, 85, 247, 0.05);
+    0 24px 56px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
   color: var(--text-primary);
 }
 
 .cosmic-card:hover {
-  background: linear-gradient(180deg, rgba(28, 24, 62, 0.78) 0%, rgba(18, 14, 42, 0.62) 100%);
-  border-top: 1px solid rgba(216, 180, 254, 0.32);
+  background: linear-gradient(180deg, rgba(15, 18, 28, 0.86) 0%, rgba(9, 11, 18, 0.78) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 .cosmic-dock {
-  background: linear-gradient(180deg, rgba(20, 16, 44, 0.82) 0%, rgba(12, 10, 28, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(11, 13, 20, 0.84) 0%, rgba(7, 9, 14, 0.76) 100%);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 1px solid rgba(255, 255, 255, 0.20);
   box-shadow: 
-    0 16px 36px -8px rgba(0, 0, 0, 0.65),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.20);
+    0 20px 44px -8px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
   color: var(--text-primary);
 }
 
 .cosmic-input {
-  background: rgba(10, 8, 22, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #f5f3ff;
+  background: rgba(8, 10, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #f4f4f5;
   transition: all 0.2s ease;
 }
 
 .cosmic-input:focus {
   outline: none;
-  background: rgba(14, 11, 30, 0.75);
-  border-color: rgba(192, 132, 252, 0.50);
-  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.20);
+  background: rgba(12, 14, 22, 0.85);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.10);
 }
 
 /* Light Theme Overrides for Cosmic Surfaces */
